@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trung Thu Ngọt Ngào</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Tất cả CSS hiện có giữ nguyên */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #ffd166;
+            --accent: #5e60ce;
+            --dark: #1a1a2e;
+            --light: #fff;
+            --text: #333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: glow 2s infinite alternate;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+            to { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 215, 0, 0.6); }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .message-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-align: center;
+        }
+        
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-top: 25px;
+        }
+        
+        .signature-name {
+            font-weight: bold;
+            margin-top: 5px;
+            font-size: 1.4rem;
+            color: var(--secondary);
+        }
+        
+        .interactive-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .countdown {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .countdown-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .countdown-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.2);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 480px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        button {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 15px;
+            font-size: 1rem;
+            border-radius: 50px;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        button.secondary {
+            background: linear-gradient(45deg, var(--accent), #6930c3);
+            color: var(--light);
+        }
+        
+        .wish-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .wish-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-align: center;
+        }
+        
+        .wish-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .wish-input, .name-input {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1rem;
+            color: var(--light);
+        }
+        
+        .wish-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .wish-input::placeholder, .name-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .wish-history {
+            margin-top: 30px;
+        }
+        
+        .history-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            text-align: center;
+        }
+        
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .history-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .history-message {
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        .history-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        .love-journey {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .journey-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-align: center;
+        }
+        
+        .journey-progress {
+            margin-bottom: 30px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .journey-tasks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .task {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .task.completed {
+            background: rgba(76, 175, 80, 0.3);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+        }
+        
+        .task-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .task-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .task-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .task-progress {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        .photo-upload {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .upload-label {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+        
+        .upload-label:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .uploaded-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .memories-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .memories-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-align: center;
+        }
+        
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .memory-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .memory-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .memory-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .memory-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Background Elements */
+        .moon {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, #fff, #ffeb3b);
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(255, 235, 59, 0.8);
+            animation: float 6s ease-in-out infinite;
+            z-index: 5;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .moon:hover {
+            transform: scale(1.1);
+        }
+        
+        .moon.clicked {
+            animation: pulse 0.5s;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .lantern {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: #ff5252;
+            border-radius: 50% 50% 40% 40%;
+            animation: swing 5s ease-in-out infinite;
+            z-index: 5;
+            box-shadow: 0 0 20px rgba(255, 82, 82, 0.7);
+        }
+        
+        .lantern::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            top: -10px;
+            left: 20px;
+        }
+        
+        .lantern::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 10px;
+            background: #ffeb3b;
+            border-radius: 5px;
+            bottom: -5px;
+            left: 10px;
+        }
+        
+        .lantern-string {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: #fff;
+            top: -100px;
+            left: 29px;
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        .lantern:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .lantern:nth-child(2) {
+            top: 15%;
+            left: 85%;
+            animation-delay: 1s;
+            background: #4caf50;
+        }
+        
+        .lantern:nth-child(3) {
+            top: 65%;
+            left: 10%;
+            animation-delay: 2s;
+            background: #2196f3;
+        }
+        
+        .lantern:nth-child(4) {
+            top: 75%;
+            left: 90%;
+            animation-delay: 3s;
+            background: #9c27b0;
+        }
+        
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: floatElement 15s infinite linear;
+        }
+        
+        @keyframes floatElement {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            z-index: 20;
+            pointer-events: none;
+        }
+        
+        .customization-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 15px;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            width: 250px;
+        }
+        
+        .customization-panel.open {
+            display: block;
+        }
+        
+        .panel-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            text-align: center;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+        
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .color-option.active {
+            border-color: white;
+        }
+        
+        .panel-close {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .panel-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .panel-controls button {
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .completion-message {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-top: 20px;
+            display: none;
+        }
+        
+        /* Thêm chú mèo vàng và con thỏ */
+        .cat {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 4rem;
+            cursor: pointer;
+            z-index: 50;
+            transition: transform 0.3s;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+        }
+        
+        .cat:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        .rabbit {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            font-size: 4rem;
+            z-index: 50;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7));
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .cat-message {
+            position: fixed;
+            bottom: 120px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 15px;
+            border-radius: 15px;
+            max-width: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 60;
+            display: none;
+            font-style: italic;
+            border: 2px solid #ffd166;
+        }
+        
+        .cat-message::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 30px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: rgba(255, 255, 255, 0.9) transparent transparent;
+        }
+        
+        .completion-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .completion-content {
+            background: linear-gradient(135deg, #ff6b6b, #ffd166);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.7);
+            animation: popIn 0.5s;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .completion-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .completion-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .completion-hearts {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: heartbeat 1s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Màn hình chờ */
+        .waiting-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .waiting-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .waiting-countdown {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .password-form {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .password-input {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1rem;
+            color: white;
+            width: 200px;
+            text-align: center;
+        }
+        
+        .password-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .password-hint {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Cải tiến nút đăng xuất */
+        #logoutBtn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #logoutBtn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* Modal xác nhận đăng xuất */
+        .logout-confirm {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .logout-confirm.active {
+            display: flex;
+        }
+        
+        .logout-confirm-content {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            color: white;
+        }
+        
+        .logout-confirm-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .logout-confirm-buttons button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .logout-confirm-yes {
+            background: white;
+            color: #ff6b6b;
+        }
+        
+        .logout-confirm-no {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        /* Modal thêm kỷ niệm mới */
+        .memory-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .memory-modal.active {
+            display: flex;
+        }
+        
+        .memory-modal-content {
+            background: linear-gradient(135deg, #5e60ce, #6930c3);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .memory-modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #5e60ce, #ffd166, #ff6b6b);
+        }
+        
+        .memory-modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .memory-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .memory-input, .memory-textarea {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1rem;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .memory-input:focus, .memory-textarea:focus {
+            outline: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .memory-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .memory-form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .memory-form-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .memory-submit {
+            background: linear-gradient(45deg, #ff6b6b, #ffd166);
+            color: white;
+        }
+        
+        .memory-cancel {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        
+        .memory-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .memory-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Cải thiện nút thêm kỷ niệm */
+        #addMemoryBtn {
+            background: linear-gradient(45deg, #5e60ce, #6930c3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        #addMemoryBtn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(94, 96, 206, 0.4);
+        }
+        
+        #addMemoryBtn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        #addMemoryBtn:hover::before {
+            left: 100%;
+        }
+        
+        /* Hiệu ứng cho kỷ niệm mới */
+        .memory-card.new {
+            animation: newMemory 0.8s ease;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffd166;
+        }
+        
+        @keyframes newMemory {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="theme-default">
+    <!-- Màn hình chờ -->
+    <div class="waiting-screen" id="waitingScreen">
+        <h1 class="waiting-title">Trung Thu Ngọt Ngào</h1>
+        <div class="waiting-countdown" id="waitingCountdown">0 ngày 14 giờ 0 phút 34 giây</div>
+        <p>Trang web sẽ hoạt động vào ngày 5 tháng 10 năm 2025</p>
+        
+        <div class="password-form">
+            <input type="password" class="password-input" id="passwordInput" placeholder="Nhập mật khẩu để bỏ qua">
+            <button onclick="checkPassword()">Xác nhận</button>
+            <div class="password-hint">Chúc em sớm có một mùa trung thu thật vuii</div>
+        </div>
+    </div>
+    
+    <!-- Nội dung chính -->
+    <div class="hidden" id="mainContent">
+        <div class="stars" id="stars"></div>
+        <div class="floating-elements" id="floatingElements"></div>
+        
+        <div class="moon" id="moon"></div>
+        
+        <div class="lantern">
+            <div class="lantern-string"></div>
+        </div>
+        <div class="lantern">
+            <div class="lantern-string"></div>
+        </div>
+        <div class="lantern">
+            <div class="lantern-string"></div>
+        </div>
+        <div class="lantern">
+            <div class="lantern-string"></div>
+        </div>
+        
+        <!-- Chú mèo vàng -->
+        <div class="cat" id="cat">🐱</div>
+        <div class="cat-message" id="catMessage">
+            Chúc em một mùa Trung Thu thật ấm áp và hạnh phúc! Anh yêu em nhiều lắm! 💖
+        </div>
+        
+        <!-- Con thỏ -->
+        <div class="rabbit">🐇</div>
+        
+        <!-- Modal thêm kỷ niệm -->
+        <div class="memory-modal" id="memoryModal">
+            <div class="memory-modal-content">
+                <h2 class="memory-modal-title">Thêm Kỷ Niệm Mới</h2>
+                <div class="memory-form">
+                    <input type="text" class="memory-input" id="memoryTitle" placeholder="Tiêu đề kỷ niệm...">
+                    <textarea class="memory-textarea" id="memoryDescription" placeholder="Mô tả kỷ niệm..."></textarea>
+                    <div class="memory-form-buttons">
+                        <button class="memory-submit" id="memorySubmit">Lưu Kỷ Niệm</button>
+                        <button class="memory-cancel" id="memoryCancel">Hủy Bỏ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Xác nhận đăng xuất -->
+        <div class="logout-confirm" id="logoutConfirm">
+            <div class="logout-confirm-content">
+                <h3>Xác Nhận Đăng Xuất</h3>
+                <p>Bạn có chắc muốn đăng xuất? Tất cả dữ liệu sẽ bị xóa.</p>
+                <div class="logout-confirm-buttons">
+                    <button class="logout-confirm-yes" id="logoutConfirmYes">Có, Đăng Xuất</button>
+                    <button class="logout-confirm-no" id="logoutConfirmNo">Ở Lại</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overlay hoàn thành hành trình -->
+        <div class="completion-overlay" id="completionOverlay">
+            <div class="completion-content">
+                <div class="completion-hearts">💖🎉🥮🌕</div>
+                <h2>Chúc Mừng Em!</h2>
+                <p>Em đã hoàn thành xuất sắc Hành Trình Tình Yêu Trung Thu! Anh rất tự hào về em và cảm ơn em vì tất cả những lời chúc ngọt ngào. Chúc em một mùa Trung Thu thật ấm áp bên anh!</p>
+                <button onclick="closeCompletion()" style="background: white; color: #ff6b6b; border: none; padding: 10px 20px; border-radius: 50px; font-weight: bold; cursor: pointer;">Đóng</button>
+            </div>
+        </div>
+        
+        <div class="customization-panel" id="customizationPanel">
+            <div class="panel-close" id="panelClose"><i class="fas fa-times"></i></div>
+            <div class="panel-title">Tùy chỉnh giao diện</div>
+            <div class="color-options">
+                <div class="color-option active" style="background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);" data-theme="default"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #0f3460, #533483, #e94560);" data-theme="purple"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #1d2b64, #f8cdda);" data-theme="pink"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #114357, #f29492);" data-theme="sunset"></div>
+            </div>
+            <div class="panel-controls">
+                <button id="resetBtn" class="secondary"><i class="fas fa-redo"></i> Đặt lại</button>
+            </div>
+        </div>
+        
+        <div class="container">
+            <header>
+                <div class="logo">🌕</div>
+                <h1>Trung Thu Ngọt Ngào</h1>
+                <p class="subtitle">Gửi tặng người em yêu quý - Mùa trăng tròn yêu thương</p>
+            </header>
+            
+            <div class="main-content">
+                <div class="message-box">
+                    <h2 class="message-title">Lời nhắn yêu thương</h2>
+                    <div class="message">
+                        <p>Trăng rằm tháng Tám tỏa sáng khắp nơi, nhưng không nơi nào ánh trăng lại đẹp và ấm áp như trong trái tim anh khi nghĩ về em. Mỗi mùa Trung Thu đến, anh lại thầm cảm ơn vì đã có em trong cuộc đời mình.</p>
+                        
+                        <p>Em là vầng trăng sáng nhất trong đời anh, luôn dịu dàng tỏa sáng và sưởi ấm trái tim anh. Dù có đôi lúc khó khăn, mây mù che phủ, nhưng rồi trăng vẫn sẽ lại sáng, tình yêu của chúng ta cũng vậy, luôn đủ mạnh mẽ để vượt qua mọi thử thách.</p>
+                        
+                        <p>Trung Thu năm nay, dù chúng ta có ở bên nhau hay xa cách, thì trái tim anh vẫn luôn hướng về em. Những chiếc bánh trung thu ngọt ngào kia cũng không ngọt bằng tình yêu anh dành cho em.</p>
+                        
+                        <p>Chúc em một mùa Trung Thu thật ấm áp, hạnh phúc và thành công. Mong rằng chúng ta sẽ có thật nhiều mùa trăng tròn bên nhau, cùng nhau chia sẻ mọi ngọt bùi của cuộc sống.</p>
+                        
+                        <p>Yêu em nhiều hơn mọi vì sao trên trời và ngọt ngào hơn cả những chiếc bánh trung thu!</p>
+                    </div>
+                    
+                    <div class="signature">
+                        <p>Với tất cả tình yêu,</p>
+                        <div class="signature-name" id="loverName">Anh yêu của em</div>
+                    </div>
+                </div>
+                
+                <div class="interactive-box">
+                    <div class="countdown">
+                        <div class="countdown-title">Đếm ngược Trung Thu</div>
+                        <div class="countdown-timer">
+                            <div class="countdown-item">
+                                <div class="countdown-value" id="days">00</div>
+                                <div class="countdown-label">Ngày</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-value" id="hours">14</div>
+                                <div class="countdown-label">Giờ</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-value" id="minutes">00</div>
+                                <div class="countdown-label">Phút</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-value" id="seconds">34</div>
+                                <div class="countdown-label">Giây</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="sendHeartsBtn"><i class="fas fa-heart"></i> Gửi tim</button>
+                        <button id="customizeBtn" class="secondary"><i class="fas fa-palette"></i> Tùy chỉnh</button>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="addMemoryBtn" class="secondary"><i class="fas fa-plus"></i> Thêm kỷ niệm</button>
+                        <button id="viewWishesBtn"><i class="fas fa-envelope"></i> Lời chúc của anh</button>
+                    </div>
+                    
+                    <!-- Nút đăng xuất -->
+                    <div class="controls">
+                        <button id="logoutBtn" class="secondary"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="love-journey">
+                <h2 class="journey-title">Hành Trình Tình Yêu</h2>
+                
+                <div class="journey-progress">
+                    <div class="progress-info">
+                        <span>Tiến độ hoàn thành:</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                
+                <div class="journey-tasks">
+                    <div class="task" id="task1">
+                        <div class="task-icon">💌</div>
+                        <h3 class="task-title">Gửi lời chúc</h3>
+                        <p class="task-desc">Gửi 3 lời chúc ngọt ngào đến anh</p>
+                        <div class="task-progress" id="task1Progress">0/3 lời chúc</div>
+                    </div>
+                    
+                    <div class="task" id="task2">
+                        <div class="task-icon">🖼️</div>
+                        <h3 class="task-title">Tải ảnh lên</h3>
+                        <p class="task-desc">Tải lên một bức ảnh đẹp của chúng ta</p>
+                        <div class="task-progress" id="task2Progress">Chưa hoàn thành</div>
+                    </div>
+                    
+                    <div class="task" id="task3">
+                        <div class="task-icon">🌕</div>
+                        <h3 class="task-title">Chạm vào trăng</h3>
+                        <p class="task-desc">Nhấp chuột vào mặt trăng 10 lần</p>
+                        <div class="task-progress" id="task3Progress">0/10 lần</div>
+                    </div>
+                </div>
+                
+                <div class="completion-message" id="completionMessage">
+                    Chúc mừng! Anh đã hoàn thành hành trình tình yêu! ❤️
+                </div>
+            </div>
+            
+            <div class="wish-section">
+                <h2 class="wish-title">Gửi lời chúc đến anh</h2>
+                <div class="wish-form">
+                    <input type="text" class="name-input" id="senderName" placeholder="Tên của em...">
+                    <textarea class="wish-input" id="wishMessage" placeholder="Viết lời chúc Trung Thu ngọt ngào gửi đến anh..."></textarea>
+                    <button id="sendWishBtn"><i class="fas fa-paper-plane"></i> Gửi lời chúc</button>
+                </div>
+                
+                <div class="photo-upload">
+                    <label for="photoUpload" class="upload-label">
+                        <i class="fas fa-cloud-upload-alt"></i> Tải ảnh lên
+                    </label>
+                    <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                    <img id="uploadedImage" class="uploaded-image" src="" alt="Ảnh đã tải lên">
+                </div>
+                
+                <div class="wish-history">
+                    <h3 class="history-title">Lịch sử lời chúc</h3>
+                    <div class="history-list" id="wishHistory">
+                        <div class="history-item">Chưa có lời chúc nào được gửi.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="memories-section">
+                <h2 class="memories-title">Khoảnh khắc đáng nhớ</h2>
+                <div class="memories-grid" id="memoriesGrid">
+                    <div class="memory-card">
+                        <div class="memory-icon"><i class="fas fa-moon"></i></div>
+                        <h3 class="memory-title">Đêm trăng tình yêu</h3>
+                        <p class="memory-desc">Kỷ niệm Trung Thu chúng ta bên nhau</p>
+                    </div>
+                    <div class="memory-card">
+                        <div class="memory-icon"><i class="fas fa-heart"></i></div>
+                        <h3 class="memory-title">Lời chúc yêu thương</h3>
+                        <p class="memory-desc">Ngày em ngỏ lời yêu anh dưới ánh trăng rằm</p>
+                    </div>
+                    <div class="memory-card">
+                        <div class="memory-icon"><i class="fas fa-gift"></i></div>
+                        <h3 class="memory-title">Món quà ý nghĩa</h3>
+                        <p class="memory-desc">Chiếc bánh trung thu mà anh tặng em </p>
+                    </div>
+                    <div class="memory-card">
+                        <div class="memory-icon"><i class="fas fa-utensils"></i></div>
+                        <h3 class="memory-title">Bữa tối đặc biệt</h3>
+                        <p class="memory-desc">Lần đầu chúng ta cùng ăn bánh trung thu</p>
+                    </div>
+                </div>
+            </div>
+            
+            <footer>
+                <p>Chúc mọi người một mùa Trung Thu an lành, hạnh phúc và tràn ngập yêu thương!</p>
+                <p>Create by: Nguyễn Tiến Dũng</p>
+                <p>Email: ngyyendung508@gmail.com</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Biến theo dõi tiến độ
+        let wishCount = 0;
+        let photoUploaded = false;
+        let moonClicks = 0;
+        let totalProgress = 0;
+        let isUnlocked = false;
+
+        // Kiểm tra ngày và mật khẩu
+        function checkDateAndPassword() {
+            const targetDate = new Date('October 5, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            
+            if (now >= targetDate) {
+                unlockWebsite();
+                return;
+            }
+            
+            showWaitingScreen();
+            updateWaitingCountdown();
+        }
+        
+        function showWaitingScreen() {
+            document.getElementById('waitingScreen').classList.remove('hidden');
+            document.getElementById('mainContent').classList.add('hidden');
+        }
+        
+        function updateWaitingCountdown() {
+            const targetDate = new Date('October 5, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = targetDate - now;
+            
+            if (timeLeft <= 0) {
+                unlockWebsite();
+                return;
+            }
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            document.getElementById('waitingCountdown').textContent = 
+                `${days} ngày ${hours} giờ ${minutes} phút ${seconds} giây`;
+            
+            setTimeout(updateWaitingCountdown, 1000);
+        }
+        
+        function checkPassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            const password = passwordInput.value.trim();
+            
+            if (password === '17699464') {
+                unlockWebsite();
+                localStorage.setItem('websiteUnlocked', 'true');
+            } else {
+                showNotification('Mật khẩu không đúng!');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+        
+        function unlockWebsite() {
+            isUnlocked = true;
+            document.getElementById('waitingScreen').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            initWebsite();
+        }
+        
+        function initWebsite() {
+            createStars();
+            createFloatingElements();
+            initEvents();
+            
+            const savedTheme = localStorage.getItem('midAutumnTheme') || 'default';
+            changeTheme(savedTheme);
+            
+            loadMemories();
+            displayWishHistory();
+            loadProgress();
+            
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+            
+            setTimeout(createHearts, 2000);
+        }
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 120;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            const elements = ['🌕', '🏮', '🥮', '✨', '🌟', '💖', '🌙', '⭐','🐈','😹','😻'];
+            const count = 25;
+            
+            for (let i = 0; i < count; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                element.textContent = elements[Math.floor(Math.random() * elements.length)];
+                
+                const size = Math.random() * 30 + 20;
+                element.style.fontSize = `${size}px`;
+                
+                element.style.left = `${Math.random() * 100}%`;
+                
+                const duration = Math.random() * 20 + 15;
+                element.style.animationDuration = `${duration}s`;
+                
+                element.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(element);
+            }
+        }
+        
+        function createHearts() {
+            const heartContainer = document.body;
+            const heartCount = 12;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.bottom = '0';
+                
+                const size = Math.random() * 30 + 20;
+                heart.style.fontSize = `${size}px`;
+                
+                heartContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.style.transition = 'all 5s ease-out';
+                    heart.style.opacity = '1';
+                    heart.style.transform = `translateY(-${window.innerHeight + 100}px) translateX(${Math.random() * 100 - 50}px)`;
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, 100 * i);
+            }
+            
+            showNotification('Đã gửi trái tim yêu thương!');
+        }
+        
+        function updateCountdown() {
+            const endDate = new Date('October 5, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = endDate - now;
+            
+            if (timeLeft < 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        function sendWish() {
+            if (!isUnlocked) return;
+            
+            const wishMessage = document.getElementById('wishMessage').value.trim();
+            const senderName = document.getElementById('senderName').value.trim();
+            
+            if (!wishMessage) {
+                showNotification('Vui lòng nhập lời chúc!');
+                return;
+            }
+            
+            if (!senderName) {
+                showNotification('Vui lòng nhập tên của anh!');
+                return;
+            }
+            
+            const newWish = {
+                name: senderName,
+                message: wishMessage,
+                date: new Date().toLocaleString('vi-VN')
+            };
+            
+            const wishes = JSON.parse(localStorage.getItem('midAutumnWishes')) || [];
+            wishes.unshift(newWish);
+            localStorage.setItem('midAutumnWishes', JSON.stringify(wishes));
+            
+            displayWishHistory();
+            document.getElementById('wishMessage').value = '';
+            
+            wishCount = Math.min(wishCount + 1, 3);
+            updateTaskProgress();
+            
+            createHearts();
+            showNotification('Đã gửi lời chúc đến em!');
+        }
+        
+        function displayWishHistory() {
+            const wishHistory = document.getElementById('wishHistory');
+            const wishes = JSON.parse(localStorage.getItem('midAutumnWishes')) || [];
+            
+            wishHistory.innerHTML = '';
+            
+            wishes.forEach(wish => {
+                const wishItem = document.createElement('div');
+                wishItem.classList.add('history-item');
+                wishItem.innerHTML = `
+                    <div class="history-message">${wish.message}</div>
+                    <div class="history-info">
+                        <span>${wish.name}</span>
+                        <span>${wish.date}</span>
+                    </div>
+                `;
+                wishHistory.appendChild(wishItem);
+            });
+            
+            if (wishes.length === 0) {
+                wishHistory.innerHTML = '<div class="history-item">Chưa có lời chúc nào được gửi.</div>';
+            }
+        }
+        
+        function handlePhotoUpload(event) {
+            if (!isUnlocked) return;
+            
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const uploadedImage = document.getElementById('uploadedImage');
+                    uploadedImage.src = e.target.result;
+                    uploadedImage.style.display = 'block';
+                    
+                    photoUploaded = true;
+                    updateTaskProgress();
+                    showNotification('Đã tải ảnh lên thành công!');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function handleMoonClick() {
+            if (!isUnlocked) return;
+            
+            const moon = document.getElementById('moon');
+            moon.classList.add('clicked');
+            setTimeout(() => {
+                moon.classList.remove('clicked');
+            }, 500);
+            
+            moonClicks = Math.min(moonClicks + 1, 10);
+            updateTaskProgress();
+            createHearts();
+            showNotification(`Đã nhấp chuột vào mặt trăng ${moonClicks}/10 lần!`);
+        }
+        
+        function handleCatClick() {
+            if (!isUnlocked) return;
+            
+            const catMessage = document.getElementById('catMessage');
+            catMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                catMessage.style.display = 'none';
+            }, 5000);
+            
+            createHearts();
+        }
+        
+        function showCompletionOverlay() {
+            document.getElementById('completionOverlay').style.display = 'flex';
+            createHearts();
+        }
+        
+        function closeCompletion() {
+            document.getElementById('completionOverlay').style.display = 'none';
+        }
+        
+        function updateTaskProgress() {
+            document.getElementById('task1Progress').textContent = `${wishCount}/3 lời chúc`;
+            if (wishCount >= 3) {
+                document.getElementById('task1').classList.add('completed');
+            }
+            
+            if (photoUploaded) {
+                document.getElementById('task2Progress').textContent = 'Đã hoàn thành';
+                document.getElementById('task2').classList.add('completed');
+            }
+            
+            document.getElementById('task3Progress').textContent = `${moonClicks}/10 lần`;
+            if (moonClicks >= 10) {
+                document.getElementById('task3').classList.add('completed');
+            }
+            
+            const task1Progress = wishCount >= 3 ? 33.33 : (wishCount / 3) * 33.33;
+            const task2Progress = photoUploaded ? 33.33 : 0;
+            const task3Progress = moonClicks >= 10 ? 33.34 : (moonClicks / 10) * 33.34;
+            
+            totalProgress = task1Progress + task2Progress + task3Progress;
+            
+            document.getElementById('progressFill').style.width = `${totalProgress}%`;
+            document.getElementById('progressPercent').textContent = `${Math.round(totalProgress)}%`;
+            
+            if (totalProgress >= 100) {
+                document.getElementById('completionMessage').style.display = 'block';
+                showCompletionOverlay();
+                showNotification('Chúc mừng! Anh đã hoàn thành hành trình tình yêu!');
+            }
+            
+            saveProgress();
+        }
+        
+        function saveProgress() {
+            const progress = {
+                wishCount,
+                photoUploaded,
+                moonClicks,
+                totalProgress
+            };
+            localStorage.setItem('loveJourneyProgress', JSON.stringify(progress));
+        }
+        
+        function loadProgress() {
+            const progress = JSON.parse(localStorage.getItem('loveJourneyProgress'));
+            if (progress) {
+                wishCount = progress.wishCount || 0;
+                photoUploaded = progress.photoUploaded || false;
+                moonClicks = progress.moonClicks || 0;
+                totalProgress = progress.totalProgress || 0;
+                updateTaskProgress();
+            }
+        }
+        
+        function openCustomizationPanel() {
+            if (!isUnlocked) return;
+            document.getElementById('customizationPanel').classList.add('open');
+        }
+        
+        function closeCustomizationPanel() {
+            document.getElementById('customizationPanel').classList.remove('open');
+        }
+        
+        function changeTheme(theme) {
+            const body = document.body;
+            body.classList.remove('theme-default', 'theme-purple', 'theme-pink', 'theme-sunset');
+            body.classList.add(`theme-${theme}`);
+            
+            switch(theme) {
+                case 'default':
+                    body.style.background = 'linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d)';
+                    break;
+                case 'purple':
+                    body.style.background = 'linear-gradient(135deg, #0f3460, #533483, #e94560)';
+                    break;
+                case 'pink':
+                    body.style.background = 'linear-gradient(135deg, #1d2b64, #f8cdda)';
+                    break;
+                case 'sunset':
+                    body.style.background = 'linear-gradient(135deg, #114357, #f29492)';
+                    break;
+            }
+            
+            localStorage.setItem('midAutumnTheme', theme);
+            
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+                if (option.getAttribute('data-theme') === theme) {
+                    option.classList.add('active');
+                }
+            });
+            
+            showNotification(`Đã đổi sang theme ${theme}`);
+        }
+        
+        // Mở modal thêm kỷ niệm
+        function openMemoryModal() {
+            if (!isUnlocked) return;
+            
+            document.getElementById('memoryModal').classList.add('active');
+            document.getElementById('memoryTitle').value = '';
+            document.getElementById('memoryDescription').value = '';
+            document.getElementById('memoryTitle').focus();
+        }
+        
+        // Đóng modal thêm kỷ niệm
+        function closeMemoryModal() {
+            document.getElementById('memoryModal').classList.remove('active');
+        }
+        
+        // Thêm kỷ niệm mới
+        function addMemory() {
+            const title = document.getElementById('memoryTitle').value.trim();
+            const description = document.getElementById('memoryDescription').value.trim();
+            
+            if (!title) {
+                showNotification('Vui lòng nhập tiêu đề kỷ niệm!');
+                document.getElementById('memoryTitle').focus();
+                return;
+            }
+            
+            if (!description) {
+                showNotification('Vui lòng nhập mô tả kỷ niệm!');
+                document.getElementById('memoryDescription').focus();
+                return;
+            }
+            
+            const memoriesGrid = document.getElementById('memoriesGrid');
+            const newMemory = document.createElement('div');
+            newMemory.classList.add('memory-card', 'new');
+            newMemory.innerHTML = `
+                <div class="memory-icon"><i class="fas fa-star"></i></div>
+                <h3 class="memory-title">${title}</h3>
+                <p class="memory-desc">${description}</p>
+            `;
+            
+            memoriesGrid.appendChild(newMemory);
+            
+            const memories = JSON.parse(localStorage.getItem('midAutumnMemories')) || [];
+            memories.push({ title, description });
+            localStorage.setItem('midAutumnMemories', JSON.stringify(memories));
+            
+            // Đóng modal
+            closeMemoryModal();
+            
+            // Hiệu ứng trái tim
+            createHearts();
+            
+            showNotification('Đã thêm kỷ niệm mới!');
+            
+            // Loại bỏ class "new" sau khi animation kết thúc
+            setTimeout(() => {
+                newMemory.classList.remove('new');
+            }, 1000);
+        }
+        
+        function loadMemories() {
+            const memories = JSON.parse(localStorage.getItem('midAutumnMemories')) || [];
+            const memoriesGrid = document.getElementById('memoriesGrid');
+            
+            memories.forEach(memory => {
+                const newMemory = document.createElement('div');
+                newMemory.classList.add('memory-card');
+                newMemory.innerHTML = `
+                    <div class="memory-icon"><i class="fas fa-star"></i></div>
+                    <h3 class="memory-title">${memory.title}</h3>
+                    <p class="memory-desc">${memory.description}</p>
+                `;
+                memoriesGrid.appendChild(newMemory);
+            });
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.classList.add('notification');
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        function resetSettings() {
+            if (!isUnlocked) return;
+            
+            if (confirm('Bạn có chắc muốn đặt lại tất cả cài đặt?')) {
+                localStorage.removeItem('midAutumnTheme');
+                localStorage.removeItem('midAutumnMemories');
+                localStorage.removeItem('midAutumnWishes');
+                localStorage.removeItem('loveJourneyProgress');
+                
+                changeTheme('default');
+                
+                const memoriesGrid = document.getElementById('memoriesGrid');
+                memoriesGrid.innerHTML = `
+                    <div class="memory-card">
+                        <div class="memory-icon"><i class="fas fa-moon"></i></div>
+                        <h3 class="memory-title">Đêm trăng đầu tiên</h3>
+                        <p class="memory-desc">Kỷ niệm Trung Thu đầu tiên chúng ta bên nhau</p>
+                    </div>
+                    <div class="memory-card">
+                        <div class="memory-icon"><i class="fas fa-heart"></i></div>
+                        <h3 class="memory-title">Lời tỏ tình</h3>
+                        <p class="memory-desc">Ngày em ngỏ lời yêu anh dưới ánh trăng rằm</p>
+                    </div>
+                    <div class="memory-card">
+                        <div class="memory-icon"><i class="fas fa-gift"></i></div>
+                        <h3 class="memory-title">Món quà ý nghĩa</h3>
+                        <p class="memory-desc">Chiếc đèn lồng nhỏ em tặng anh</p>
+                    </div>
+                    <div class="memory-card">
+                        <div class="memory-icon"><i class="fas fa-utensils"></i></div>
+                        <h3 class="memory-title">Bữa tối đặc biệt</h3>
+                        <p class="memory-desc">Lần đầu chúng ta cùng làm bánh trung thu</p>
+                    </div>
+                `;
+                
+                wishCount = 0;
+                photoUploaded = false;
+                moonClicks = 0;
+                totalProgress = 0;
+                updateTaskProgress();
+                
+                document.getElementById('senderName').value = '';
+                document.getElementById('wishMessage').value = '';
+                document.getElementById('uploadedImage').style.display = 'none';
+                document.getElementById('completionMessage').style.display = 'none';
+                document.getElementById('completionOverlay').style.display = 'none';
+                
+                displayWishHistory();
+                showNotification('Đã đặt lại tất cả cài đặt');
+            }
+        }
+        
+        function openLogoutConfirm() {
+            document.getElementById('logoutConfirm').classList.add('active');
+        }
+        
+        function closeLogoutConfirm() {
+            document.getElementById('logoutConfirm').classList.remove('active');
+        }
+        
+        function logout() {
+            localStorage.removeItem('websiteUnlocked');
+            localStorage.removeItem('midAutumnTheme');
+            localStorage.removeItem('midAutumnMemories');
+            localStorage.removeItem('midAutumnWishes');
+            localStorage.removeItem('loveJourneyProgress');
+            
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('waitingScreen').classList.remove('hidden');
+            
+            isUnlocked = false;
+            wishCount = 0;
+            photoUploaded = false;
+            moonClicks = 0;
+            totalProgress = 0;
+            
+            document.getElementById('passwordInput').value = '';
+            closeLogoutConfirm();
+            showNotification('Đã đăng xuất thành công!');
+        }
+        
+        function initEvents() {
+            document.getElementById('sendHeartsBtn').addEventListener('click', createHearts);
+            document.getElementById('customizeBtn').addEventListener('click', openCustomizationPanel);
+            document.getElementById('addMemoryBtn').addEventListener('click', openMemoryModal);
+            document.getElementById('sendWishBtn').addEventListener('click', sendWish);
+            document.getElementById('viewWishesBtn').addEventListener('click', () => {
+                document.querySelector('.wish-section').scrollIntoView({ behavior: 'smooth' });
+            });
+            document.getElementById('panelClose').addEventListener('click', closeCustomizationPanel);
+            document.getElementById('resetBtn').addEventListener('click', resetSettings);
+            document.getElementById('photoUpload').addEventListener('change', handlePhotoUpload);
+            document.getElementById('moon').addEventListener('click', handleMoonClick);
+            document.getElementById('cat').addEventListener('click', handleCatClick);
+            document.getElementById('logoutBtn').addEventListener('click', openLogoutConfirm);
+            document.getElementById('logoutConfirmYes').addEventListener('click', logout);
+            document.getElementById('logoutConfirmNo').addEventListener('click', closeLogoutConfirm);
+            
+            // Sự kiện cho modal thêm kỷ niệm
+            document.getElementById('memorySubmit').addEventListener('click', addMemory);
+            document.getElementById('memoryCancel').addEventListener('click', closeMemoryModal);
+            
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const theme = option.getAttribute('data-theme');
+                    changeTheme(theme);
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                const panel = document.getElementById('customizationPanel');
+                if (!panel.contains(e.target) && e.target.id !== 'customizeBtn') {
+                    closeCustomizationPanel();
+                }
+                
+                const memoryModal = document.getElementById('memoryModal');
+                if (memoryModal.classList.contains('active') && e.target === memoryModal) {
+                    closeMemoryModal();
+                }
+                
+                const logoutConfirm = document.getElementById('logoutConfirm');
+                if (logoutConfirm.classList.contains('active') && e.target === logoutConfirm) {
+                    closeLogoutConfirm();
+                }
+            });
+            
+            document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkPassword();
+                }
+            });
+            
+            // Cho phép nhấn Enter để thêm kỷ niệm
+            document.getElementById('memoryTitle').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('memoryDescription').focus();
+                }
+            });
+            
+            document.getElementById('memoryDescription').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    addMemory();
+                }
+            });
+        }
+        
+        function init() {
+            const isUnlockedFromStorage = localStorage.getItem('websiteUnlocked') === 'true';
+            
+            if (isUnlockedFromStorage) {
+                unlockWebsite();
+            } else {
+                checkDateAndPassword();
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
